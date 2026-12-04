@@ -143,3 +143,13 @@ fn unknown_selectors_and_filters_match_nothing() {
     let soup = Soup::new("<div><br><span>x</span></div>");
     assert_eq!(soup.select_one("div").unwrap().get_text(), "x");
 }
+
+#[test]
+fn soup_convenience_accessors() {
+    let soup = Soup::new(
+        r#"<html><head><title>Page</title></head><body><a href="/x">x</a><a href="/y">y</a><img src="p.png"></body></html>"#,
+    );
+    assert_eq!(soup.title().as_deref(), Some("Page"));
+    assert_eq!(soup.links(), vec!["/x", "/y"]);
+    assert_eq!(soup.images(), vec!["p.png"]);
+}

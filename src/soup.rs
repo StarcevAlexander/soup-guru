@@ -182,3 +182,26 @@ impl NodeExt for Soup {
         self.root.descendants()
     }
 }
+
+impl Soup {
+    /// The text of the first `<title>` element, when present.
+    pub fn title(&self) -> Option<String> {
+        self.select_one("title").map(|tag| tag.get_text())
+    }
+
+    /// Every `href` of `<a>` elements, in document order.
+    pub fn links(&self) -> Vec<String> {
+        self.select("a[href]")
+            .iter()
+            .filter_map(|tag| tag.attr("href").map(str::to_string))
+            .collect()
+    }
+
+    /// Every `src` of `img` elements, in document order.
+    pub fn images(&self) -> Vec<String> {
+        self.select("img[src]")
+            .iter()
+            .filter_map(|tag| tag.attr("src").map(str::to_string))
+            .collect()
+    }
+}

@@ -1,6 +1,6 @@
 [package]
 name = "soup-guru"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Beautiful Soup-style HTML parsing and searching for Rust - zero-dependency HTML parser, navigable document tree, find/find_all filters and a CSS selector subset (tag, .class, #id, [attr] operators, descendant and child combinators, comma groups)."
 license = "MIT OR Apache-2.0"
